@@ -1,22 +1,79 @@
 """Module Six Milestone starter for the simplified movement prototype."""
 
-# A dictionary for the simplified dragon text game.
-# The dictionary links a room to other rooms.
+# Patrick Trujillo
+# IT-140 Module 6 Milestone
+# Simplified Text Adventure Game
+
+# Dictionary linking rooms together
 rooms = {
-    "Great Hall": {"south": "Bedroom"},
-    "Bedroom": {"north": "Great Hall", "east": "Cellar"},
-    "Cellar": {"west": "Bedroom"},
+    'Attic': {'south': 'Guest Bedroom'},
+    'Guest Bedroom': {
+        'north': 'Attic',
+        'south': 'Foyer'
+    },
+    'Library': {
+        'south': 'Foyer',
+        'west': 'Sunroom'
+    },
+    'Master Bedroom': {
+        'south': 'Throne Room'
+    },
+    'Sunroom': {
+        'east': 'Library',
+        'south': 'Kitchen'
+    },
+    'Kitchen': {
+        'north': 'Sunroom',
+        'south': 'Dungeon',
+        'east': 'Foyer'
+    },
+    'Dungeon': {
+        'north': 'Kitchen',
+        'east': 'Great Hall'
+    },
+    'Foyer': {
+        'north': 'Library',
+        'south': 'Great Hall',
+        'west': 'Kitchen',
+        'east': 'Throne Room'
+    },
+    'Great Hall': {
+        'north': 'Foyer',
+        'south': 'Staff Living Quarters',
+        'west': 'Dungeon'
+    },
+    'Staff Living Quarters': {
+        'north': 'Great Hall'
+    },
+    'Throne Room': {
+        'north': 'Master Bedroom',
+        'west': 'Foyer'
+    }
 }
 
+# Starting room
+current_room = 'Foyer'
 
-# TODO: Set the player's starting room for the simplified prototype.
+# Game loop
+while current_room != 'exit':
 
-# TODO: Create the gameplay loop required by the milestone.
-# Within the loop, complete the required behavior in small steps:
-#   1. Display the current room.
-#   2. Prompt for a movement command or "exit".
-#   3. Branch for a valid move, exit, or invalid input.
-#   4. Update the room only after a valid movement command.
-#   5. Continue until the required exit condition is reached.
+    print('\nYou are currently in the', current_room)
 
-# TODO: Run and debug all milestone cases in prototype/README.md.
+    command = input(
+        'Enter a direction (north, south, east, west) '
+        'or type "exit" to quit: '
+    ).lower()
+
+    # Exit game
+    if command == 'exit':
+        current_room = 'exit'
+
+    # Valid move
+    elif command in rooms[current_room]:
+        current_room = rooms[current_room][command]
+
+    # Invalid move
+    else:
+        print('You cannot go that way.')
+
+print('Thanks for playing!')
